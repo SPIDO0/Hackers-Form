@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College Admission Form</title>
+
+<!-- Google Font for Cyber/Matrix look -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* Full page reset */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+}
+
+/* Canvas for Matrix effect */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Form container */
+.form-container{
+    width: 650px;
+    max-height: 90vh; /* max height of form */
+    overflow-y: auto; /* scroll only inside form container */
+    margin: 60px auto;
+    background: rgba(0,0,0,0.85);
+    padding: 25px;
+    border-radius: 12px;
+    color: #00ff9d;
+}
+
+/* Table styling */
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td{
+    padding: 8px 5px;
+}
+
+/* Heading style */
+h1{
+    text-align: center;
+    color: #00ff9d;
+    text-shadow: 0 0 10px #00ff9d, 0 0 20px #00ff9d;
+}
+
+/* Input, select, textarea styling */
+input, select, textarea{
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    background: #111;
+    color: #00ff9d;
+}
+
+/* Make all labels in table cells display inline for radios */
+td label {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+/* Buttons */
+button{
+    padding: 10px 20px;
+    background: #00ff9d;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    color: black;
+    font-weight: bold;
+}
+
+button:hover{
+    background: #00cc7a;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Matrix Canvas -->
+<canvas id="matrix"></canvas>
+
+<div class="form-container">
+
+<form>
+
+<table>
+
+<tr>
+<td colspan="2"><h1>Hackers Admission Form</h1></td>
+</tr>
+
+<tr>
+<td>First Name</td>
+<td><input type="text" name="firstname" placeholder="Enter your first name" required></td>
+</tr>
+
+<tr>
+<td>Last Name</td>
+<td><input type="text" name="lastname" placeholder="Enter your last name" required></td>
+</tr>
+
+<tr>
+<td>Father Name</td>
+<td><input type="text" name="fathername" placeholder="Enter your father name" required></td>
+</tr>
+
+<tr>
+<td>Mother Name</td>
+<td><input type="text" name="mothername" placeholder="Enter your mother name" required></td>
+</tr>
+
+<tr>
+<td>Date of Birth</td>
+<td><input type="date" name="dob" required></td>
+</tr>
+
+<tr>
+<td>Gender</td>
+<td>
+<label><input type="radio" name="gender" value="Male" required> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label>
+</td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td><input type="email" name="email" placeholder="Enter your email" required></td>
+</tr>
+
+<tr>
+<td>Phone Number</td>
+<td><input type="tel" name="phone" placeholder="Enter your phone number" required></td>
+</tr>
+
+<tr>
+<td>Address</td>
+<td><textarea name="address" rows="3" placeholder="Enter your address" required></textarea></td>
+</tr>
+
+<tr>
+<td>City</td>
+<td><input type="text" name="city" placeholder="Enter city" required></td>
+</tr>
+
+<tr>
+<td>Country</td>
+<td><input type="text" name="country" placeholder="Enter country" required></td>
+</tr>
+
+<tr>
+<td>Course Applying For</td>
+<td>
+<select name="course" required>
+<option value="">Select a course</option>
+<option>Bug Bounty</option>
+<option>Malware analysis</option>
+<option>Artificial Intelligence Security</option>
+<option>Cyber Security</option>
+<option>Network Administration </option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Previous School</td>
+<td><input type="text" name="prevschool" placeholder="Enter previous school" required></td>
+</tr>
+
+<tr>
+<td>Last Qualification</td>
+<td>
+<select name="qualification" required>
+<option value="">Select qualification</option>
+<option>Matric</option>
+<option>Intermediate</option>
+<option>Bachelor</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Marks Obtained</td>
+<td><input type="number" name="marks" placeholder="Enter marks obtained" required></td>
+</tr>
+
+<tr>
+<td>Upload Photo</td>
+<td><input type="file" name="photo" required></td>
+</tr>
+
+<tr>
+<td>Upload Documents</td>
+<td><input type="file" name="documents" required></td>
+</tr>
+
+<tr>
+<td>Emergency Contact</td>
+<td><input type="tel" name="emergency" placeholder="Enter emergency contact" required></td>
+</tr>
+
+<tr>
+<td>Guardian Name</td>
+<td><input type="text" name="guardian" placeholder="Enter guardian name" required></td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+<button type="submit">Submit</button>
+<button type="reset">Reset</button>
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+<script>
+// Matrix Background Animation
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = '01';
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for(let i = 0; i < columns; i++) drops[i] = 1;
+
+function draw() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00ff9d';
+    ctx.font = fontSize + 'px Orbitron';
+
+    for(let i = 0; i < drops.length; i++){
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 35);
+
+window.addEventListener('resize', function(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
